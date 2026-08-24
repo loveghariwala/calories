@@ -1,12 +1,18 @@
 import { MetadataRoute } from 'next';
 import { SITE_URL } from '@/lib/seo';
 
+// app/robots.ts
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: ['/api/'],
+      disallow: [
+        '/api/',
+        '/compare?*',
+        '/*?search=*',
+        '/*?*food1=*',
+      ],
     },
     sitemap: `${SITE_URL}/sitemap.xml`,
   };

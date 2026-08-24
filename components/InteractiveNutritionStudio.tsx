@@ -99,6 +99,7 @@ export const InteractiveNutritionStudio: React.FC<InteractiveNutritionStudioProp
             </button>
             <Link
               href={`/compare?food1=${food.slug}`}
+              rel="nofollow"
               className="px-4 py-2 rounded-full bg-[#F8EFEA] border border-[#EAE3D9] text-xs font-semibold text-[#C4552D] hover:bg-[#C4552D] hover:text-white flex items-center gap-1.5 transition-colors shadow-2xs"
             >
               <Scale className="w-3.5 h-3.5" /> Face-Off

@@ -51,7 +51,387 @@ export const getCategoryBySlug = getCategoryMeta;
 export const CATEGORIES: CategoryMeta[] = CATEGORY_SLUGS.map(getCategoryMeta);
 export const USDA_CATEGORIES = CATEGORIES;
 
+export const CORE_STAPLE_FOODS: FoodItem[] = [
+  {
+    id: 'chicken-breast',
+    usdaId: '171077',
+    fdcId: 171077,
+    slug: 'chicken-breast',
+    name: 'Roasted Chicken Breast (Skinless)',
+    brand: 'USDA FoodData Central',
+    emoji: '🍗',
+    imageUrl: 'https://images.unsplash.com/photo-1604503468506-a8da13d82791?w=800&auto=format&fit=crop&q=80',
+    category: 'meats-poultry',
+    categoryName: 'Meats & Poultry',
+    description: 'Official USDA FoodData Central profile for skinless roasted chicken breast. Contains 165 kcal, 31g pure protein, 0g carbohydrates, and 3.6g fat per 100g.',
+    tags: ['high-protein', 'low-calorie', 'keto', 'low-carb', 'weight-loss', 'meats-poultry'],
+    healthScore: 96,
+    healthGrade: 'S+',
+    glycemicIndex: 'Zero',
+    satietyIndex: 'Extreme',
+    nutrientsPer100g: {
+      calories: 165,
+      protein: 31.0,
+      carbohydrates: 0.0,
+      fat: 3.6,
+      fiber: 0.0,
+      sugar: 0.0,
+      saturatedFat: 1.0,
+      cholesterol: 85,
+      sodium: 74,
+      potassium: 256,
+      iron: 1.0,
+    },
+    servings: [
+      { label: '1 Breast Half (172g)', weightGrams: 172, isDefault: true },
+      { label: '100 Grams (Laboratory Standard)', weightGrams: 100 },
+      { label: '1 Cup Chopped (140g)', weightGrams: 140 },
+    ],
+    relatedSlugs: ['grass-fed-ribeye', 'wild-atlantic-salmon'],
+  },
+  {
+    id: 'eggs-benedict',
+    usdaId: '2706450',
+    fdcId: 2706450,
+    slug: 'eggs-benedict',
+    name: 'Eggs Benedict (Eggs Benny with Hollandaise)',
+    brand: 'USDA Restaurant & Breakfast Standard',
+    emoji: '🍳',
+    imageUrl: 'https://images.unsplash.com/photo-1608039829572-78524f79c4c7?w=800&auto=format&fit=crop&q=80',
+    category: 'dairy-eggs',
+    categoryName: 'Dairy & Eggs',
+    description: 'Classic Eggs Benny breakfast: poached eggs on toasted English muffin halves with Canadian bacon and rich butter hollandaise sauce. Contains 280 kcal and 12.5g protein per 100g (approx 560 kcal for a 2-egg serving).',
+    tags: ['breakfast', 'high-protein', 'dairy-eggs', 'comfort-food'],
+    healthScore: 78,
+    healthGrade: 'B',
+    glycemicIndex: 'Low',
+    satietyIndex: 'High',
+    nutrientsPer100g: {
+      calories: 280,
+      protein: 12.5,
+      carbohydrates: 12.0,
+      fat: 20.5,
+      fiber: 0.8,
+      sugar: 1.2,
+      saturatedFat: 8.4,
+      cholesterol: 245,
+      sodium: 580,
+      potassium: 195,
+      calcium: 65,
+      iron: 1.8,
+    },
+    servings: [
+      { label: '1 Full Order (2 Halves, 210g)', weightGrams: 210, isDefault: true },
+      { label: '1 Single Half Benedict (105g)', weightGrams: 105 },
+      { label: '100 Grams (Laboratory Standard)', weightGrams: 100 },
+    ],
+    relatedSlugs: ['poached-eggs', 'whole-wheat-bread'],
+  },
+  {
+    id: 'poached-eggs',
+    usdaId: '172183',
+    fdcId: 172183,
+    slug: 'poached-eggs',
+    name: 'Poached Eggs (Fresh Pasture-Raised)',
+    brand: 'USDA FoodData Central',
+    emoji: '🥚',
+    imageUrl: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?w=800&auto=format&fit=crop&q=80',
+    category: 'dairy-eggs',
+    categoryName: 'Dairy & Eggs',
+    description: 'Fresh poached eggs cooked without added oils or butter. Contains 143 kcal, 12.6g bioavailable protein, 0.7g carbs, and 9.5g healthy fats per 100g (approx 72 kcal per large poached egg).',
+    tags: ['high-protein', 'low-carb', 'keto', 'breakfast', 'dairy-eggs'],
+    healthScore: 94,
+    healthGrade: 'S',
+    glycemicIndex: 'Zero',
+    satietyIndex: 'High',
+    nutrientsPer100g: {
+      calories: 143,
+      protein: 12.6,
+      carbohydrates: 0.7,
+      fat: 9.5,
+      fiber: 0.0,
+      sugar: 0.4,
+      saturatedFat: 3.1,
+      cholesterol: 372,
+      sodium: 142,
+      potassium: 138,
+      calcium: 56,
+      iron: 1.7,
+    },
+    servings: [
+      { label: '2 Large Poached Eggs (100g)', weightGrams: 100, isDefault: true },
+      { label: '1 Large Poached Egg (50g)', weightGrams: 50 },
+      { label: '100 Grams (Laboratory Standard)', weightGrams: 100 },
+    ],
+    relatedSlugs: ['eggs-benedict', 'nonfat-greek-yogurt'],
+  },
+  {
+    id: 'whole-wheat-bread',
+    usdaId: '172685',
+    fdcId: 172685,
+    slug: 'whole-wheat-bread',
+    name: '100% Whole Wheat Bread',
+    brand: 'USDA FoodData Central',
+    emoji: '🍞',
+    imageUrl: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800&auto=format&fit=crop&q=80',
+    category: 'grains-breads',
+    categoryName: 'Grains & Breads',
+    description: 'Stoneground 100% whole grain wheat bread. Rich in dietary fiber, B-vitamins, and complex carbohydrates. Contains 247 kcal, 13g protein, 41g carbs, and 7g dietary fiber per 100g.',
+    tags: ['high-fiber', 'complex-carbs', 'grains-breads', 'breakfast'],
+    healthScore: 89,
+    healthGrade: 'A',
+    glycemicIndex: 'Medium',
+    satietyIndex: 'High',
+    nutrientsPer100g: {
+      calories: 247,
+      protein: 13.0,
+      carbohydrates: 41.3,
+      fat: 3.4,
+      fiber: 7.0,
+      sugar: 5.6,
+      saturatedFat: 0.7,
+      sodium: 455,
+      potassium: 250,
+      calcium: 161,
+      iron: 2.5,
+    },
+    servings: [
+      { label: '1 Slice (38g)', weightGrams: 38, isDefault: true },
+      { label: '2 Slices Sandwich (76g)', weightGrams: 76 },
+      { label: '100 Grams (Laboratory Standard)', weightGrams: 100 },
+    ],
+    relatedSlugs: ['white-bread', 'steel-cut-oats'],
+  },
+  {
+    id: 'white-bread',
+    usdaId: '172688',
+    fdcId: 172688,
+    slug: 'white-bread',
+    name: 'Enriched Classic White Bread',
+    brand: 'USDA FoodData Central',
+    emoji: '🥪',
+    imageUrl: 'https://images.unsplash.com/photo-1549931319-a545dcf3bc73?w=800&auto=format&fit=crop&q=80',
+    category: 'grains-breads',
+    categoryName: 'Grains & Breads',
+    description: 'Enriched classic white bread. Contains 265 kcal, 9g protein, 49g carbohydrates, and 2.7g fiber per 100g (approx 66 kcal per slice).',
+    tags: ['grains-breads', 'breakfast'],
+    healthScore: 72,
+    healthGrade: 'B',
+    glycemicIndex: 'High',
+    satietyIndex: 'Moderate',
+    nutrientsPer100g: {
+      calories: 265,
+      protein: 9.0,
+      carbohydrates: 49.1,
+      fat: 3.2,
+      fiber: 2.7,
+      sugar: 5.0,
+      saturatedFat: 0.7,
+      sodium: 491,
+      potassium: 115,
+      calcium: 260,
+      iron: 3.6,
+    },
+    servings: [
+      { label: '1 Slice (25g)', weightGrams: 25, isDefault: true },
+      { label: '2 Slices Sandwich (50g)', weightGrams: 50 },
+      { label: '100 Grams (Laboratory Standard)', weightGrams: 100 },
+    ],
+    relatedSlugs: ['whole-wheat-bread', 'steel-cut-oats'],
+  },
+  {
+    id: 'wild-atlantic-salmon',
+    usdaId: '173686',
+    fdcId: 173686,
+    slug: 'wild-atlantic-salmon',
+    name: 'Wild Atlantic Salmon (Baked/Cooked)',
+    brand: 'USDA FoodData Central',
+    emoji: '🐟',
+    imageUrl: 'https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=800&auto=format&fit=crop&q=80',
+    category: 'seafood',
+    categoryName: 'Seafood',
+    description: 'Fresh wild-caught Atlantic salmon fillet. Packed with heart-healthy Omega-3 fatty acids and complete protein. Contains 208 kcal, 20.4g protein, and 13.4g healthy fats per 100g.',
+    tags: ['high-protein', 'healthy-fats', 'keto', 'low-carb', 'seafood'],
+    healthScore: 98,
+    healthGrade: 'S+',
+    glycemicIndex: 'Zero',
+    satietyIndex: 'Extreme',
+    nutrientsPer100g: {
+      calories: 208,
+      protein: 20.4,
+      carbohydrates: 0.0,
+      fat: 13.4,
+      fiber: 0.0,
+      sugar: 0.0,
+      saturatedFat: 3.1,
+      cholesterol: 55,
+      sodium: 59,
+      potassium: 384,
+      vitaminD: 11.0,
+    },
+    servings: [
+      { label: '1 Fillet (154g)', weightGrams: 154, isDefault: true },
+      { label: '100 Grams (Laboratory Standard)', weightGrams: 100 },
+      { label: 'Half Fillet (77g)', weightGrams: 77 },
+    ],
+    relatedSlugs: ['chicken-breast', 'grass-fed-ribeye'],
+  },
+  {
+    id: 'grass-fed-ribeye',
+    usdaId: '170273',
+    fdcId: 170273,
+    slug: 'grass-fed-ribeye',
+    name: 'Grass-Fed Beef Ribeye Steak',
+    brand: 'USDA FoodData Central',
+    emoji: '🥩',
+    imageUrl: 'https://images.unsplash.com/photo-1544025162-d76694265947?w=800&auto=format&fit=crop&q=80',
+    category: 'meats-poultry',
+    categoryName: 'Meats & Poultry',
+    description: 'Broiled grass-fed beef ribeye steak. Loaded with bioavailable heme iron, zinc, and B12. Contains 254 kcal, 24.2g protein, and 17.3g fat per 100g.',
+    tags: ['high-protein', 'keto', 'low-carb', 'meats-poultry'],
+    healthScore: 91,
+    healthGrade: 'S',
+    glycemicIndex: 'Zero',
+    satietyIndex: 'Extreme',
+    nutrientsPer100g: {
+      calories: 254,
+      protein: 24.2,
+      carbohydrates: 0.0,
+      fat: 17.3,
+      fiber: 0.0,
+      sugar: 0.0,
+      saturatedFat: 7.1,
+      cholesterol: 80,
+      sodium: 62,
+      potassium: 318,
+      iron: 2.8,
+    },
+    servings: [
+      { label: '1 Small Steak (200g)', weightGrams: 200, isDefault: true },
+      { label: '100 Grams (Laboratory Standard)', weightGrams: 100 },
+    ],
+    relatedSlugs: ['chicken-breast', 'wild-atlantic-salmon'],
+  },
+  {
+    id: 'nonfat-greek-yogurt',
+    usdaId: '170903',
+    fdcId: 170903,
+    slug: 'nonfat-greek-yogurt',
+    name: 'Plain Nonfat Greek Yogurt',
+    brand: 'USDA FoodData Central',
+    emoji: '🥣',
+    imageUrl: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?w=800&auto=format&fit=crop&q=80',
+    category: 'dairy-eggs',
+    categoryName: 'Dairy & Eggs',
+    description: 'Strained plain nonfat Greek yogurt with live probiotic cultures. Contains 59 kcal, 10.2g protein, 3.6g natural lactose carbs, and 0.4g fat per 100g.',
+    tags: ['high-protein', 'low-calorie', 'probiotics', 'breakfast', 'dairy-eggs'],
+    healthScore: 95,
+    healthGrade: 'S+',
+    glycemicIndex: 'Low',
+    satietyIndex: 'High',
+    nutrientsPer100g: {
+      calories: 59,
+      protein: 10.2,
+      carbohydrates: 3.6,
+      fat: 0.4,
+      fiber: 0.0,
+      sugar: 3.2,
+      cholesterol: 5,
+      sodium: 36,
+      potassium: 141,
+      calcium: 110,
+    },
+    servings: [
+      { label: '1 Container / Cup (170g)', weightGrams: 170, isDefault: true },
+      { label: '100 Grams (Laboratory Standard)', weightGrams: 100 },
+    ],
+    relatedSlugs: ['poached-eggs', 'steel-cut-oats'],
+  },
+  {
+    id: 'steel-cut-oats',
+    usdaId: '170688',
+    fdcId: 170688,
+    slug: 'steel-cut-oats',
+    name: 'Whole Grain Steel-Cut Rolled Oats',
+    brand: 'USDA FoodData Central',
+    emoji: '🌾',
+    imageUrl: 'https://images.unsplash.com/photo-1517673132405-a56a62b18caf?w=800&auto=format&fit=crop&q=80',
+    category: 'grains-breads',
+    categoryName: 'Grains & Breads',
+    description: '100% whole grain dry rolled oats. High in beta-glucan soluble fiber for cholesterol reduction. Contains 389 kcal, 16.9g protein, 66.3g carbs, and 10.6g fiber per 100g dry.',
+    tags: ['high-fiber', 'complex-carbs', 'breakfast', 'grains-breads'],
+    healthScore: 93,
+    healthGrade: 'S',
+    glycemicIndex: 'Low',
+    satietyIndex: 'Extreme',
+    nutrientsPer100g: {
+      calories: 389,
+      protein: 16.9,
+      carbohydrates: 66.3,
+      fat: 6.9,
+      fiber: 10.6,
+      sugar: 0.0,
+      sodium: 2,
+      potassium: 429,
+      calcium: 54,
+      iron: 4.7,
+    },
+    servings: [
+      { label: '1/2 Cup Dry (40g)', weightGrams: 40, isDefault: true },
+      { label: '1 Cup Cooked (234g)', weightGrams: 234 },
+      { label: '100 Grams (Laboratory Standard)', weightGrams: 100 },
+    ],
+    relatedSlugs: ['whole-wheat-bread', 'nonfat-greek-yogurt'],
+  },
+  {
+    id: 'fresh-hass-avocado',
+    usdaId: '171705',
+    fdcId: 171705,
+    slug: 'fresh-hass-avocado',
+    name: 'Fresh California Hass Avocado',
+    brand: 'USDA FoodData Central',
+    emoji: '🥑',
+    imageUrl: 'https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?w=800&auto=format&fit=crop&q=80',
+    category: 'fruits',
+    categoryName: 'Fruits',
+    description: 'Fresh Hass avocado rich in monounsaturated oleic fat and prebiotic fiber. Contains 160 kcal, 2g protein, 8.5g carbs (6.7g fiber), and 14.7g healthy fats per 100g.',
+    tags: ['healthy-fats', 'keto', 'high-fiber', 'fruits'],
+    healthScore: 96,
+    healthGrade: 'S+',
+    glycemicIndex: 'Low',
+    satietyIndex: 'High',
+    nutrientsPer100g: {
+      calories: 160,
+      protein: 2.0,
+      carbohydrates: 8.5,
+      fat: 14.7,
+      fiber: 6.7,
+      sugar: 0.7,
+      sodium: 7,
+      potassium: 485,
+      calcium: 12,
+      iron: 0.6,
+    },
+    servings: [
+      { label: '1 Medium Avocado (150g)', weightGrams: 150, isDefault: true },
+      { label: '1/2 Medium Avocado (75g)', weightGrams: 75 },
+      { label: '100 Grams (Laboratory Standard)', weightGrams: 100 },
+    ],
+    relatedSlugs: ['poached-eggs', 'whole-wheat-bread'],
+  },
+];
+
 const dynamicFoodCache: Map<string, FoodItem> = new Map();
+
+// Initialize cache with staple foods immediately
+CORE_STAPLE_FOODS.forEach((food) => {
+  dynamicFoodCache.set(food.slug, food);
+  dynamicFoodCache.set(food.id, food);
+  if (food.usdaId) {
+    dynamicFoodCache.set(`usda-${food.usdaId}`, food);
+    dynamicFoodCache.set(`usda-${food.usdaId}-${food.slug}`, food);
+  }
+});
 
 export function registerDynamicFood(food: FoodItem) {
   dynamicFoodCache.set(food.slug, food);
@@ -74,7 +454,19 @@ export function getAllFoods(): FoodItem[] {
 }
 
 export function getFoodBySlug(slug: string): FoodItem | undefined {
-  return dynamicFoodCache.get(slug);
+  if (!slug) return undefined;
+  if (dynamicFoodCache.has(slug)) return dynamicFoodCache.get(slug);
+
+  // Fallback fuzzy match for usda prefix variations
+  for (const [key, food] of dynamicFoodCache.entries()) {
+    if (key === slug || food.slug === slug || food.id === slug) {
+      return food;
+    }
+    if (slug.includes(food.slug) || (food.usdaId && slug.includes(food.usdaId))) {
+      return food;
+    }
+  }
+  return undefined;
 }
 
 export function getFoodsByCategory(categorySlug: string): FoodItem[] {
@@ -107,18 +499,28 @@ export function getRelatedFoods(food: FoodItem, limit: number = 4): FoodItem[] {
 }
 
 export function getTopComparisonPairs(): { food1: FoodItem; food2: FoodItem; slug: string }[] {
-  const foods = getAllFoods();
-  if (foods.length < 2) return [];
+  const predefinedPairs = [
+    { s1: 'chicken-breast', s2: 'wild-atlantic-salmon' },
+    { s1: 'eggs-benedict', s2: 'poached-eggs' },
+    { s1: 'whole-wheat-bread', s2: 'white-bread' },
+    { s1: 'nonfat-greek-yogurt', s2: 'steel-cut-oats' },
+    { s1: 'grass-fed-ribeye', s2: 'chicken-breast' },
+    { s1: 'fresh-hass-avocado', s2: 'poached-eggs' },
+  ];
 
   const pairs: { food1: FoodItem; food2: FoodItem; slug: string }[] = [];
-  for (let i = 0; i < Math.min(foods.length - 1, 4); i++) {
-    const food1 = foods[i];
-    const food2 = foods[i + 1];
-    pairs.push({
-      food1,
-      food2,
-      slug: `${food1.slug}-vs-${food2.slug}`,
-    });
+
+  for (const p of predefinedPairs) {
+    const f1 = getFoodBySlug(p.s1);
+    const f2 = getFoodBySlug(p.s2);
+    if (f1 && f2) {
+      pairs.push({
+        food1: f1,
+        food2: f2,
+        slug: `${f1.slug}-vs-${f2.slug}`,
+      });
+    }
   }
+
   return pairs;
 }

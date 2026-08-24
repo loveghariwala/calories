@@ -15,6 +15,7 @@ import {
   generateFaqJsonLd,
   generateFoodMetaTitle,
   generateFoodMetaDescription,
+  generateDefaultFaqs,
   getCanonicalUrl,
 } from '@/lib/seo';
 import { ChevronRight } from 'lucide-react';
@@ -112,17 +113,7 @@ export default async function FoodPage({ params }: FoodPageProps) {
     { name: food.name, url: `/food/${food.slug}` },
   ]);
 
-  const defaultFaqs = [
-    {
-      q: `How many calories are in ${food.name}?`,
-      a: `There are ${cals} calories in a ${defaultServing.label} serving of ${food.name}, providing ${prot}g protein, ${carbs}g carbohydrates, and ${fat}g fat.`,
-    },
-    {
-      q: `What is the protein density of ${food.name}?`,
-      a: `${food.name} contains ${n.protein}g protein per 100g. It is lab-verified by USDA FoodData Central.`,
-    },
-  ];
-
+  const defaultFaqs = generateDefaultFaqs(food);
   const faqs = food.faqs && food.faqs.length > 0 ? food.faqs : defaultFaqs;
   const faqJsonLd = generateFaqJsonLd(faqs);
 
@@ -251,8 +242,8 @@ export default async function FoodPage({ params }: FoodPageProps) {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {faqs.map((faq, idx) => {
-              const qText = 'q' in faq ? faq.q : faq.question;
-              const aText = 'a' in faq ? faq.a : faq.answer;
+              const qText = ('question' in faq && typeof faq.question === 'string' ? faq.question : ('q' in faq && typeof faq.q === 'string' ? faq.q : ''));
+              const aText = ('answer' in faq && typeof faq.answer === 'string' ? faq.answer : ('a' in faq && typeof faq.a === 'string' ? faq.a : ''));
               return (
                 <div key={idx} className="p-5 rounded-2xl bg-[#FAF8F5] border border-[#EAE3D9] space-y-2">
                   <h4 className="font-serif font-bold text-sm text-[#181513]">{qText}</h4>
