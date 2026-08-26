@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import { NutritionCalculators } from '@/components/NutritionCalculators';
 import { MealBuilderDock } from '@/components/MealBuilderDock';
-import { generateFaqJsonLd, getCanonicalUrl } from '@/lib/seo';
+import { generateFaqJsonLd, generateBreadcrumbJsonLd, getCanonicalUrl } from '@/lib/seo';
 import {
   Award,
   ChevronRight,
@@ -34,9 +34,9 @@ interface CalorieCalculatorPageProps {
 export async function generateMetadata({ searchParams }: CalorieCalculatorPageProps): Promise<Metadata> {
   const { goal, calories, target } = await searchParams;
 
-  let title = 'Weight Loss Calorie Calculator & Deficit';
+  let title = 'Weight Loss Calculator: Calorie Deficit';
   let description =
-    'Free weight loss calorie calculator. Calculate calories to lose weight, daily calorie deficit, TDEE, zig-zag cycling, and fat loss macros.';
+    'Free weight loss calculator. Calculate calories to lose weight, daily calorie deficit, TDEE, zig-zag cycling, and personalized fat loss macros.';
 
   if (calories) {
     title = `${calories} Calorie Meal & Deficit Calculator`;
@@ -109,11 +109,16 @@ export default async function CalorieCalculatorPage({ searchParams }: CalorieCal
     },
   ];
 
-  const faqSchema = generateFaqJsonLd(calculatorFaqs);
+  const faqSchema = generateFaqJsonLd(calculatorFaqs, '/calorie-calculator');
+  const breadcrumbSchema = generateBreadcrumbJsonLd([
+    { name: 'Home', url: '/' },
+    { name: 'Weight Loss Calorie Calculator', url: '/calorie-calculator' },
+  ]);
 
   const webAppSchema = {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
+    '@id': `${getCanonicalUrl('/calorie-calculator')}#app`,
     name: 'CaloriePulse Scientific Calorie & TDEE Calculator',
     url: getCanonicalUrl('/calorie-calculator'),
     applicationCategory: 'HealthApplication',
@@ -131,6 +136,10 @@ export default async function CalorieCalculatorPage({ searchParams }: CalorieCal
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       <script
         type="application/ld+json"

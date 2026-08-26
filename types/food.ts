@@ -60,7 +60,7 @@ export interface FoodItem {
   
   // Advanced Health Intelligence & Satiety Metrics
   healthScore?: number; // 0 - 100
-  healthGrade?: 'S+' | 'S' | 'A' | 'B' | 'C';
+  healthGrade?: 'S+' | 'S' | 'A' | 'B' | 'C' | 'D';
   glycemicIndex?: 'Low' | 'Medium' | 'High' | 'Zero';
   satietyIndex?: 'Extreme' | 'High' | 'Moderate' | 'Low';
   

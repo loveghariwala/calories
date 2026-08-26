@@ -25,23 +25,26 @@ import {
 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'What Does Kcal Mean? Calorie Definition & Kcal Meaning in Food',
+  title: 'What Does Kcal Mean? Calorie Definition & Short Form (kcal vs cal)',
   description:
-    'What does kcal mean? Discover the exact calorie definition, what kcal is in food, how many kcal in a cal, and the 4-4-9 macro rule for weight loss & health.',
+    'What does kcal mean? Discover the exact calorie definition, the short form of calories (kcal vs cal), what kcal is in food, and how to calculate daily energy.',
   keywords: [
     'what does kcal mean',
     'what is a kcal',
     'what is kcalories',
     'what is a calorie',
+    'what is calories',
     'calorie definition',
     'define the word calorie',
+    'what\'s the definition of a calorie',
+    'definition of calorie',
+    'calories short form',
     'kcal meaning',
     'whats kcal',
     'kcal definition',
     'what is kcal in food',
     'what are calories',
     'how many kcal are in a cal',
-    'definition of calorie',
     'what is a calorie in terms of food',
     'what is the meaning of calories',
     'calories definition health',
@@ -51,37 +54,42 @@ export const metadata: Metadata = {
     canonical: getCanonicalUrl('/what-is-a-calorie'),
   },
   openGraph: {
-    title: 'What Does Kcal Mean? Calorie Definition & Food Energy Guide | CaloriePulse',
+    title: 'What Does Kcal Mean? Calorie Definition & Short Form Guide | CaloriePulse',
     description:
-      'What does kcal mean? Complete scientific definition of calories, kcal meaning in food, 4-4-9 macronutrient rule, and metabolic energy.',
+      'What does kcal mean? Complete scientific definition of calories, short form of calories (kcal), and how food energy is measured.',
     url: getCanonicalUrl('/what-is-a-calorie'),
     siteName: SITE_NAME,
     type: 'article',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'What Does Kcal Mean? Calorie Definition & Food Energy Guide | CaloriePulse',
+    title: 'What Does Kcal Mean? Calorie Definition & Short Form Guide | CaloriePulse',
     description:
-      'What does kcal mean? Complete scientific definition of calories, kcal meaning in food, 4-4-9 macronutrient rule, and metabolic energy.',
+      'What does kcal mean? Complete scientific definition of calories, short form of calories (kcal), and how food energy is measured.',
   },
 };
 
 export default function WhatIsACaloriePage() {
   const calorieFaqs = [
     {
+      question: 'What is the short form of calories?',
+      answer:
+        'The short form and standard abbreviation for calories in food nutrition is "kcal" (kilocalories). In casual contexts, it is sometimes abbreviated simply as "cal" or "Cal" (with a capital C representing 1 kilocalorie).',
+    },
+    {
       question: 'What does kcal mean in food?',
       answer:
-        'Kcal stands for kilocalorie, which equals 1,000 small calories of energy. In human dietary nutrition and on FDA food labels, "kcal" and "Calorie" (with a capital C) mean the exact same thing: the metabolic energy your body derives from consuming food.',
+        'Kcal stands for kilocalorie, which equals 1,000 small calories of thermal energy. In human dietary nutrition and on FDA food labels, "kcal" and "Calorie" (with a capital C) mean the exact same thing: the metabolic energy your body derives from consuming food.',
+    },
+    {
+      question: 'What is the definition of a calorie in health and food?',
+      answer:
+        'A calorie is a unit of measurement for food energy. When you eat proteins (4 kcal/g), carbohydrates (4 kcal/g), and fats (9 kcal/g), your digestive system breaks them down to produce ATP (adenosine triphosphate), the cellular energy currency that powers heartbeat, brain function, and physical movement.',
     },
     {
       question: 'What is a kcal vs a calorie?',
       answer:
         'Scientifically, 1 kcal (kilocalorie) equals 1,000 small calories (cal). In physics, a small calorie is the heat needed to warm 1 gram of water by 1°C. However, in everyday diet and food packaging, people use the word "calorie" as shorthand for 1 kcal.',
-    },
-    {
-      question: 'What is the definition of a calorie in health and food?',
-      answer:
-        'A calorie is a unit of measurement for food energy. When you eat proteins (4 kcal/g), carbohydrates (4 kcal/g), and fats (9 kcal/g), your digestive system breaks them down to produce ATP (adenosine triphosphate), the cellular energy currency that powers heartbeat, brain function, and exercise.',
     },
     {
       question: 'How many kcal are in a cal?',
@@ -100,11 +108,35 @@ export default function WhatIsACaloriePage() {
     },
   ];
 
-  const faqSchema = generateFaqJsonLd(calorieFaqs);
+  const faqSchema = generateFaqJsonLd(calorieFaqs, '/what-is-a-calorie');
   const breadcrumbSchema = generateBreadcrumbJsonLd([
     { name: 'Home', url: '/' },
     { name: 'What is a Calorie & Kcal Meaning', url: '/what-is-a-calorie' },
   ]);
+
+  const articleSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    '@id': `${SITE_URL}/what-is-a-calorie#article`,
+    headline: 'What is a Calorie? Definition, Kcal Meaning & Short Form Guide',
+    description:
+      'What does kcal mean? Complete scientific definition of calories, short form of calories (kcal), and how food energy is measured.',
+    datePublished: '2026-01-15T00:00:00Z',
+    dateModified: '2026-08-26T12:00:00Z',
+    author: {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: 'CaloriePulse Editorial Team',
+    },
+    publisher: {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+    },
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': `${SITE_URL}/what-is-a-calorie`,
+    },
+  };
 
   // DefinedTerm & ScholarlyArticle Schema linking directly to Wikidata / Wikipedia entity
   const entitySchema = {
@@ -129,6 +161,10 @@ export default function WhatIsACaloriePage() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
         />
       )}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
@@ -160,32 +196,41 @@ export default function WhatIsACaloriePage() {
           </div>
 
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif font-bold text-[#1A1715] tracking-tight max-w-4xl">
-            What is a Calorie? The Definitive Scientific & Nutritional Guide
+            What is a Calorie? Definition, Kcal Meaning &amp; Short Form
           </h1>
 
           {/* Featured Snippet Box (Engineered for Google Position 0 & AI Overviews) */}
           <div className="p-6 sm:p-8 rounded-2xl bg-[#FAF7F2] border-2 border-[#E8DFD4] space-y-4">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#C85A32]">
               <Zap className="w-4 h-4" />
-              Quick Answers &amp; Definitions
+              Quick Answers &amp; Definitions (Featured Snippet)
             </div>
 
-            <div className="space-y-3">
+            <div className="space-y-4">
               <div>
                 <h2 className="text-lg sm:text-xl font-serif font-bold text-[#1A1715]">
                   What does kcal mean?
                 </h2>
                 <p className="text-sm sm:text-base text-[#1A1715] leading-relaxed font-sans mt-1">
-                  <strong>Kcal stands for kilocalorie</strong> (1,000 small calories). On nutrition facts labels and in dietary health, <strong>kcal and "calorie" are used interchangeably</strong>. When a food label states 200 calories, it means 200 kcal of dietary energy that your body metabolizes.
+                  <strong>Kcal stands for kilocalorie</strong> (1,000 small calories). On nutrition facts labels and in dietary health, <strong>kcal and &quot;calorie&quot; are used interchangeably</strong>. When a food label states 200 calories, it means 200 kcal of dietary energy that your body metabolizes.
                 </p>
               </div>
 
               <div className="pt-3 border-t border-[#E8DFD4]">
                 <h2 className="text-lg sm:text-xl font-serif font-bold text-[#1A1715]">
-                  What is a calorie?
+                  What is the short form of calories?
                 </h2>
                 <p className="text-sm sm:text-base text-[#1A1715] leading-relaxed font-sans mt-1">
-                  A <strong>calorie</strong> is a standard unit of energy. In nutrition, calories measure the chemical energy provided by food macronutrients: <strong>proteins (4 kcal/g)</strong>, <strong>carbohydrates (4 kcal/g)</strong>, and <strong>fats (9 kcal/g)</strong> to fuel basal metabolic rate (BMR), organ function, and physical movement.
+                  The official short form and symbol for dietary calories is <strong>kcal</strong> (kilocalories). In food packaging, it is also represented as <strong>Cal</strong> (capitalized C) or <strong>cal</strong>.
+                </p>
+              </div>
+
+              <div className="pt-3 border-t border-[#E8DFD4]">
+                <h2 className="text-lg sm:text-xl font-serif font-bold text-[#1A1715]">
+                  What is the definition of a calorie?
+                </h2>
+                <p className="text-sm sm:text-base text-[#1A1715] leading-relaxed font-sans mt-1">
+                  A <strong>calorie</strong> is a standardized unit of energy. In human nutrition, calories measure the metabolic chemical energy stored in food: <strong>proteins (4 kcal/g)</strong>, <strong>carbohydrates (4 kcal/g)</strong>, and <strong>fats (9 kcal/g)</strong> used to sustain life, power organs, and fuel physical movement.
                 </p>
               </div>
             </div>

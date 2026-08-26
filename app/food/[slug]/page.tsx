@@ -11,6 +11,7 @@ import { Food3DAsset } from '@/components/Food3DAsset';
 import { InteractiveTilt } from '@/components/InteractiveTilt';
 import {
   generateFoodJsonLd,
+  generateFoodArticleJsonLd,
   generateBreadcrumbJsonLd,
   generateFaqJsonLd,
   generateFoodMetaTitle,
@@ -107,6 +108,7 @@ export default async function FoodPage({ params }: FoodPageProps) {
 
   // JSON-LD structured data
   const foodJsonLd = generateFoodJsonLd(food);
+  const articleJsonLd = generateFoodArticleJsonLd(food);
   const breadcrumbJsonLd = generateBreadcrumbJsonLd([
     { name: 'Home', url: '/' },
     { name: food.categoryName, url: `/category/${food.category}` },
@@ -115,13 +117,17 @@ export default async function FoodPage({ params }: FoodPageProps) {
 
   const defaultFaqs = generateDefaultFaqs(food);
   const faqs = food.faqs && food.faqs.length > 0 ? food.faqs : defaultFaqs;
-  const faqJsonLd = generateFaqJsonLd(faqs);
+  const faqJsonLd = generateFaqJsonLd(faqs, `/food/${food.slug}`);
 
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(foodJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
       />
       <script
         type="application/ld+json"

@@ -22,23 +22,26 @@ export function generateFoodMetaTitle(food: FoodItem): string {
   const defaultServing = food.servings.find((s) => s.isDefault) || food.servings[0];
   const servingLabel = defaultServing ? defaultServing.label : '100g';
 
-  let title = `${food.name} Calories & Nutrition Facts (${servingLabel})`;
-
-  if (title.length > 42) {
-    title = `${food.name} Calories & Nutrition Facts`;
-  }
-  if (title.length > 42) {
-    title = `${food.name} Calories & Macros (${servingLabel})`;
-  }
-  if (title.length > 42) {
-    title = `${food.name} Calories & Macros`;
-  }
-  if (title.length > 42) {
-    const maxNameLen = Math.max(10, 42 - ' Calories'.length);
-    title = `${food.name.slice(0, maxNameLen).trim()} Calories`;
+  // Format 1: Frontload high-intent "Calories in [Food]: Nutrition Facts"
+  const calsInTitle = `Calories in ${food.name}: Nutrition Facts`;
+  if (calsInTitle.length <= 44) {
+    return calsInTitle;
   }
 
-  return title;
+  // Format 2: "[Food] Calories & Nutrition Facts"
+  let title = `${food.name} Calories & Nutrition Facts`;
+  if (title.length <= 44) {
+    return title;
+  }
+
+  // Format 3: "[Food] Calories & Macros"
+  title = `${food.name} Calories & Macros`;
+  if (title.length <= 44) {
+    return title;
+  }
+
+  const maxNameLen = Math.max(10, 44 - ' Calories'.length);
+  return `${food.name.slice(0, maxNameLen).trim()} Calories`;
 }
 
 /**
@@ -222,12 +225,45 @@ export function generateNutritionJsonLd(food: FoodItem) {
 export const generateFoodJsonLd = generateNutritionJsonLd;
 
 /**
+ * Generate Article Schema with datePublished and dateModified for Freshness & E-E-A-T
+ */
+export function generateFoodArticleJsonLd(food: FoodItem) {
+  const url = getCanonicalUrl(`/food/${food.slug}`);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    '@id': `${url}#article`,
+    headline: `${food.name} Calories, Protein & USDA Nutrition Facts`,
+    description: food.description,
+    image: `${SITE_URL}/og-images/${food.slug}.png`,
+    url: url,
+    datePublished: '2026-01-15T00:00:00Z',
+    dateModified: '2026-08-26T12:00:00Z',
+    author: {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: 'CaloriePulse Editorial Team',
+    },
+    publisher: {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+    },
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': url,
+    },
+  };
+}
+
+/**
  * Generate BreadcrumbList Schema.org JSON-LD
  */
 export function generateBreadcrumbJsonLd(crumbs: { name: string; url: string }[]) {
+  const currentUrl = crumbs.length > 0 ? getCanonicalUrl(crumbs[crumbs.length - 1].url) : SITE_URL;
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
+    '@id': `${currentUrl}#breadcrumb`,
     itemListElement: crumbs.map((crumb, index) => ({
       '@type': 'ListItem',
       position: index + 1,
@@ -240,12 +276,17 @@ export function generateBreadcrumbJsonLd(crumbs: { name: string; url: string }[]
 /**
  * Generate FAQPage Schema.org JSON-LD for Google "People Also Ask" Rich Results
  */
-export function generateFaqJsonLd(faqs: { q?: string; a?: string; question?: string; answer?: string }[]) {
+export function generateFaqJsonLd(
+  faqs: { q?: string; a?: string; question?: string; answer?: string }[],
+  pageUrl?: string
+) {
   if (!faqs || faqs.length === 0) return null;
+  const canonicalId = pageUrl ? `${getCanonicalUrl(pageUrl)}#faq` : undefined;
 
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
+    ...(canonicalId ? { '@id': canonicalId } : {}),
     mainEntity: faqs.map((faq) => ({
       '@type': 'Question',
       name: faq.question || faq.q || '',
@@ -274,6 +315,10 @@ export function generateWebSiteJsonLd() {
       'USDA Food Nutrition Facts & Calorie Calculator',
     ],
     description: SITE_TAGLINE,
+    publisher: {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+    },
     about: [
       {
         '@type': 'Thing',
@@ -305,6 +350,59 @@ export function generateWebSiteJsonLd() {
       },
       'query-input': 'required name=search_term_string',
     },
+  };
+}
+
+/**
+ * Generate Organization Schema with @id for Google Knowledge Graph & Brand Authority
+ */
+export function generateOrganizationJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': `${SITE_URL}/#organization`,
+    name: SITE_NAME,
+    url: SITE_URL,
+    logo: {
+      '@type': 'ImageObject',
+      '@id': `${SITE_URL}/#logo`,
+      url: `${SITE_URL}/icon-192x192.png`,
+      caption: `${SITE_NAME} Logo`,
+      width: '192',
+      height: '192',
+    },
+    image: `${SITE_URL}/icon-192x192.png`,
+    description: SITE_TAGLINE,
+    email: 'editorial@caloriepuls.com',
+    sameAs: [
+      'https://twitter.com/CaloriePulse',
+      'https://github.com/CaloriePulse',
+    ],
+    publishingPrinciples: `${SITE_URL}/about`,
+  };
+}
+
+/**
+ * Generate WebApplication Schema for Calorie Calculator Tools
+ */
+export function generateSoftwareAppJsonLd() {
+  const url = getCanonicalUrl('/calorie-calculator');
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    '@id': `${url}#app`,
+    name: 'CaloriePulse Weight Loss Calorie Calculator & Macro Suite',
+    url: url,
+    applicationCategory: 'HealthApplication',
+    operatingSystem: 'All',
+    browserRequirements: 'Requires JavaScript. Requires HTML5.',
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+    },
+    description:
+      'Free clinical weight loss calorie calculator, Mifflin-St Jeor TDEE estimator, US Navy body fat suite, and zig-zag deficit planner.',
   };
 }
 

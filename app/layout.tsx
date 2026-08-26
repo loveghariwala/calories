@@ -6,7 +6,7 @@ import { Footer } from '@/components/Footer';
 import { CookieConsentModal } from '@/components/CookieConsentModal';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
-import { SITE_NAME, SITE_TAGLINE, SITE_URL, generateWebSiteJsonLd } from '@/lib/seo';
+import { SITE_NAME, SITE_TAGLINE, SITE_URL, generateWebSiteJsonLd, generateOrganizationJsonLd } from '@/lib/seo';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -106,6 +106,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const websiteSchema = generateWebSiteJsonLd();
+  const organizationSchema = generateOrganizationJsonLd();
 
   return (
     <html
@@ -114,8 +115,17 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+        />
+      </head>
+      <body className="min-h-full flex flex-col bg-[#FAF8F5] text-[#181513] selection:bg-[#C4552D] selection:text-white font-sans">
         {/* Google Analytics 4 (gtag.js) */}
-
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-GW8JM9GKC9"
           strategy="afterInteractive"
@@ -131,12 +141,6 @@ export default function RootLayout({
           `}
         </Script>
 
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
-        />
-      </head>
-      <body className="min-h-full flex flex-col bg-[#FAF8F5] text-[#181513] selection:bg-[#C4552D] selection:text-white font-sans">
         <Suspense fallback={null}>
           <RouteLoadingIndicator />
         </Suspense>
