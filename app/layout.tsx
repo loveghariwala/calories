@@ -21,11 +21,11 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Calories',
-    template: '%s | CaloriePulse',
+    default: 'CaloriePuls — Free Weight Loss Calculator & Food Calorie Chart',
+    template: '%s | CaloriePuls',
   },
   description:
-    'Free USDA food calorie chart, calorie deficit calculator, low calorie meals & healthy snacks. Instant whole food nutrition facts & macro tracker.',
+    'Free weight loss calculator, USDA food calorie chart, calorie deficit calculator & daily nutrition tracker. Estimate your daily calories, macros, and time to reach your goal weight.',
   keywords: [
     'calorie chart',
     'calorie calculator',
@@ -37,9 +37,9 @@ export const metadata: Metadata = {
     'usda food database',
     'macro tracker',
   ],
-  authors: [{ name: 'CaloriePulse Editorial Team' }],
-  creator: 'CaloriePulse',
-  publisher: 'CaloriePulse',
+  authors: [{ name: 'CaloriePuls Editorial Team' }],
+  creator: 'CaloriePuls',
+  publisher: 'CaloriePuls',
   formatDetection: {
     email: false,
     address: false,
@@ -62,9 +62,9 @@ export const metadata: Metadata = {
     shortcut: ['/favicon.ico'],
   },
   openGraph: {
-    title: 'CaloriePulse — Food Calorie Chart & Calorie Calculator',
+    title: 'CaloriePuls — Free Weight Loss Calculator & Food Calorie Chart',
     description:
-      'Free USDA food calorie chart, calorie deficit calculator, low calorie meals & healthy snacks. Instant whole food nutrition facts & macro tracker.',
+      'Free weight loss calculator, USDA food calorie chart, calorie deficit calculator & daily nutrition tracker. Estimate your daily calories, macros, and time to reach your goal weight.',
     url: SITE_URL,
     siteName: SITE_NAME,
     locale: 'en_US',
@@ -72,9 +72,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'CaloriePulse — Food Calorie Chart & Calorie Calculator',
+    title: 'CaloriePuls — Free Weight Loss Calculator & Food Calorie Chart',
     description:
-      'Free USDA food calorie chart, calorie deficit calculator, low calorie meals & healthy snacks. Instant whole food nutrition facts & macro tracker.',
+      'Free weight loss calculator, USDA food calorie chart, calorie deficit calculator & daily nutrition tracker. Estimate your daily calories, macros, and time to reach your goal weight.',
   },
   robots: {
     index: true,

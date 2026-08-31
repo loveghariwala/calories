@@ -26,7 +26,7 @@ export default function Loading() {
         {/* Loading Description */}
         <div className="text-center space-y-1.5 bg-white/95 backdrop-blur-md px-6 py-3 rounded-2xl border border-[#EAE3D9] shadow-xl">
           <div className="flex items-center justify-center gap-1.5 text-sm font-serif font-bold text-[#181513]">
-            <span>CaloriePulse</span>
+            <span>CaloriePuls</span>
             <Sparkles className="w-3.5 h-3.5 text-[#C9822B] animate-pulse" />
           </div>
           <div className="text-xs font-sans font-semibold text-[#786C62] uppercase tracking-widest flex items-center justify-center gap-1">

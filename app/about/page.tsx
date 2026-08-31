@@ -1,28 +1,28 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
-import { Award, ShieldCheck, Heart, Sparkles, ChevronRight, UserX, Database, Scale } from 'lucide-react';
+import { Award, ShieldCheck, Heart, Sparkles, ChevronRight, UserX, Database, Scale, CheckCircle2 } from 'lucide-react';
 import { getCanonicalUrl } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'About Us — Whole Food Nutrition & Mission',
   description:
-    'CaloriePulse was created to bring transparency, clinical accuracy, and radical privacy to whole food calorie lookup and daily meal tracking.',
+    'CaloriePuls was created to bring transparency, clinical accuracy, and radical privacy to whole food calorie lookup and daily meal tracking.',
   alternates: {
     canonical: getCanonicalUrl('/about'),
   },
   openGraph: {
-    title: 'About Us — Whole Food Nutrition & Mission | CaloriePulse',
+    title: 'About Us — Whole Food Nutrition & Mission | CaloriePuls',
     description:
-      'CaloriePulse was created to bring transparency, clinical accuracy, and radical privacy to whole food calorie lookup and daily meal tracking.',
+      'CaloriePuls was created to bring transparency, clinical accuracy, and radical privacy to whole food calorie lookup and daily meal tracking.',
     url: getCanonicalUrl('/about'),
-    siteName: 'CaloriePulse',
+    siteName: 'CaloriePuls',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'About Us — Whole Food Nutrition & Mission | CaloriePulse',
+    title: 'About Us — Whole Food Nutrition & Mission | CaloriePuls',
     description:
-      'CaloriePulse was created to bring transparency, clinical accuracy, and radical privacy to whole food calorie lookup and daily meal tracking.',
+      'CaloriePuls was created to bring transparency, clinical accuracy, and radical privacy to whole food calorie lookup and daily meal tracking.',
   },
 };
 
@@ -89,26 +89,110 @@ export default function AboutUsPage() {
       {/* Story & Philosophy */}
       <div className="editorial-card rounded-3xl p-8 sm:p-12 space-y-6 text-sm sm:text-base text-[#181513] leading-relaxed">
         <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#181513]">
-          Why We Built CaloriePulse
+          Why We Built CaloriePuls
         </h2>
         <p className="text-[#786C62]">
           Most modern calorie tracking apps are bloated with invasive ads, forced monthly subscriptions, paywalled barcode scanners, and aggressive telemetry tracking that sells your personal health data to brokers.
         </p>
         <p className="text-[#786C62]">
-          We believed there had to be a better way: a serene, beautiful editorial studio where you can explore whole food density, calibrate kitchen scale grams, and cultivate healthy eating habits in total privacy.
+          We believed there had to be a better way: a clean, fast, and beautiful tool where you can look up food calories, calculate your daily calorie needs for weight loss, and track your meals in total privacy.
         </p>
+      </div>
 
-        <div className="pt-4 border-t border-[#EAE3D9] flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="text-xs text-[#786C62]">
-            Ready to explore? Browse our curated whole food directory or calculate your daily calorie targets.
-          </div>
-          <Link
-            href="/#categories"
-            className="px-6 py-2.5 rounded-full bg-[#181513] text-white hover:bg-[#C4552D] text-xs font-bold transition-colors whitespace-nowrap"
-          >
-            Explore Food Directory &rarr;
-          </Link>
+      {/* Calculator Methodology */}
+      <div className="editorial-card rounded-3xl p-8 sm:p-12 space-y-6 text-sm sm:text-base leading-relaxed">
+        <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#181513]">
+          Our Calculator Methodology
+        </h2>
+        <div className="text-[#786C62] space-y-3">
+          <p>
+            Our <Link href="/weight-loss-calculator" className="text-[#C4552D] font-semibold hover:underline">weight loss calculator</Link> uses three peer-reviewed clinical equations to estimate your Basal Metabolic Rate (BMR):
+          </p>
+          <ul className="space-y-2 text-sm">
+            <li className="flex items-start gap-2">
+              <CheckCircle2 className="w-4 h-4 text-[#3B5842] shrink-0 mt-0.5" />
+              <span><strong>Mifflin-St Jeor Equation (1990)</strong> — recommended by the Academy of Nutrition and Dietetics as the most accurate for healthy adults</span>
+            </li>
+            <li className="flex items-start gap-2">
+              <CheckCircle2 className="w-4 h-4 text-[#3B5842] shrink-0 mt-0.5" />
+              <span><strong>Revised Harris-Benedict Equation (1984)</strong> — the historical standard revised by Roza & Shizgal</span>
+            </li>
+            <li className="flex items-start gap-2">
+              <CheckCircle2 className="w-4 h-4 text-[#3B5842] shrink-0 mt-0.5" />
+              <span><strong>Katch-McArdle Formula</strong> — uses Lean Body Mass for greater precision when body fat percentage is known</span>
+            </li>
+          </ul>
+          <p>
+            TDEE is calculated by multiplying BMR by validated Physical Activity Level (PAL) multipliers. Calorie deficit recommendations follow clinical guidelines of 300–500 kcal/day for safe, sustainable weight loss.
+          </p>
         </div>
+      </div>
+
+      {/* Editorial Standards */}
+      <div className="editorial-card rounded-3xl p-8 sm:p-12 space-y-6 text-sm sm:text-base leading-relaxed">
+        <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#181513]">
+          Editorial Standards
+        </h2>
+        <div className="text-[#786C62] space-y-3">
+          <p>
+            All nutritional data displayed on CaloriePuls is sourced directly from the <strong>USDA FoodData Central</strong> database, maintained by the U.S. Department of Agriculture&apos;s Agricultural Research Service.
+          </p>
+          <p>
+            Our editorial team follows these principles:
+          </p>
+          <ul className="space-y-2 text-sm">
+            <li className="flex items-start gap-2">
+              <CheckCircle2 className="w-4 h-4 text-[#3B5842] shrink-0 mt-0.5" />
+              <span>All calorie and nutrition figures are sourced from peer-reviewed databases</span>
+            </li>
+            <li className="flex items-start gap-2">
+              <CheckCircle2 className="w-4 h-4 text-[#3B5842] shrink-0 mt-0.5" />
+              <span>Calculator formulas are clearly disclosed with their academic citations</span>
+            </li>
+            <li className="flex items-start gap-2">
+              <CheckCircle2 className="w-4 h-4 text-[#3B5842] shrink-0 mt-0.5" />
+              <span>We do not make unsupported health claims or guarantee specific weight loss outcomes</span>
+            </li>
+            <li className="flex items-start gap-2">
+              <CheckCircle2 className="w-4 h-4 text-[#3B5842] shrink-0 mt-0.5" />
+              <span>All calculator results are clearly labeled as estimates, not medical advice</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      {/* Health Disclaimer */}
+      <div className="p-6 rounded-2xl bg-amber-50 border border-amber-200 space-y-3">
+        <h2 className="font-serif text-lg font-bold text-amber-900">
+          Health & Medical Disclaimer
+        </h2>
+        <div className="text-xs sm:text-sm text-amber-800 leading-relaxed space-y-2">
+          <p>
+            The information provided on CaloriePuls, including our weight loss calculator, calorie charts, and nutrition guides, is intended for general informational and educational purposes only. It is not a substitute for professional medical advice, diagnosis, or treatment.
+          </p>
+          <p>
+            Always consult a qualified healthcare provider before starting any diet, exercise program, or making changes to your nutritional intake, especially if you have existing health conditions, are pregnant, nursing, or taking medication.
+          </p>
+          <p>
+            Calculator results are estimates based on population-level metabolic formulas and may not reflect your individual metabolic rate.
+          </p>
+        </div>
+      </div>
+
+      {/* CTA */}
+      <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+        <Link
+          href="/weight-loss-calculator"
+          className="px-6 py-2.5 rounded-full bg-[#C4552D] text-white hover:bg-[#A03E1B] text-xs font-bold transition-colors whitespace-nowrap"
+        >
+          Try the Weight Loss Calculator &rarr;
+        </Link>
+        <Link
+          href="/#categories"
+          className="px-6 py-2.5 rounded-full bg-[#181513] text-white hover:bg-[#C4552D] text-xs font-bold transition-colors whitespace-nowrap"
+        >
+          Explore Food Directory &rarr;
+        </Link>
       </div>
     </main>
   );

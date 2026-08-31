@@ -16,15 +16,15 @@ export const metadata: Metadata = {
     canonical: getCanonicalUrl('/compare'),
   },
   openGraph: {
-    title: 'Compare Food Calories & Nutrition Side-by-Side | CaloriePulse',
+    title: 'Compare Food Calories & Nutrition Side-by-Side | CaloriePuls',
     description: 'Compare any two whole foods head-to-head. Powered by USDA FoodData Central.',
     url: getCanonicalUrl('/compare'),
-    siteName: 'CaloriePulse',
+    siteName: 'CaloriePuls',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Compare Food Calories & Nutrition Side-by-Side | CaloriePulse',
+    title: 'Compare Food Calories & Nutrition Side-by-Side | CaloriePuls',
     description: 'Compare any two whole foods head-to-head. Powered by USDA FoodData Central.',
   },
 };

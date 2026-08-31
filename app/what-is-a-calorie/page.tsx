@@ -54,7 +54,7 @@ export const metadata: Metadata = {
     canonical: getCanonicalUrl('/what-is-a-calorie'),
   },
   openGraph: {
-    title: 'What Does Kcal Mean? Calorie Definition & Short Form Guide | CaloriePulse',
+    title: 'What Does Kcal Mean? Calorie Definition & Short Form Guide | CaloriePuls',
     description:
       'What does kcal mean? Complete scientific definition of calories, short form of calories (kcal), and how food energy is measured.',
     url: getCanonicalUrl('/what-is-a-calorie'),
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'What Does Kcal Mean? Calorie Definition & Short Form Guide | CaloriePulse',
+    title: 'What Does Kcal Mean? Calorie Definition & Short Form Guide | CaloriePuls',
     description:
       'What does kcal mean? Complete scientific definition of calories, short form of calories (kcal), and how food energy is measured.',
   },
@@ -126,7 +126,7 @@ export default function WhatIsACaloriePage() {
     author: {
       '@type': 'Organization',
       '@id': `${SITE_URL}/#organization`,
-      name: 'CaloriePulse Editorial Team',
+      name: 'CaloriePuls Editorial Team',
     },
     publisher: {
       '@type': 'Organization',
@@ -343,7 +343,7 @@ export default function WhatIsACaloriePage() {
               </h2>
             </div>
             <Link
-              href="/calorie-calculator"
+              href="/weight-loss-calculator"
               className="inline-flex items-center gap-1 text-xs font-bold text-[#C85A32] hover:underline"
             >
               Full Calculator Studio &rarr;
@@ -351,6 +351,14 @@ export default function WhatIsACaloriePage() {
           </div>
 
           <NutritionCalculators />
+
+          {/* Link to dedicated kcal page */}
+          <div className="p-5 rounded-2xl bg-[#EBF2EC] border border-[#C5D9C8] flex items-center gap-4">
+            <BookOpen className="w-5 h-5 text-[#3B5842] shrink-0" />
+            <div className="text-sm text-[#3B5842] font-sans">
+              Looking for a detailed explanation of <strong>kcal vs calories</strong>? Read our dedicated guide: <Link href="/what-is-kcal" className="font-bold underline hover:text-[#C4552D] transition-colors">What Is a Kilocalorie (kcal)?</Link>
+            </div>
+          </div>
         </section>
 
         {/* Frequently Asked Questions */}
@@ -366,6 +374,34 @@ export default function WhatIsACaloriePage() {
                 <p className="text-xs text-[#7A6F66] leading-relaxed">{faq.answer}</p>
               </div>
             ))}
+          </div>
+        </section>
+
+        {/* Related Guides */}
+        <section className="space-y-4">
+          <h2 className="font-serif text-xl font-bold text-[#1A1715]">Related Guides</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <Link href="/what-is-kcal" className="editorial-card rounded-2xl p-5 flex items-center gap-3 group">
+              <BookOpen className="w-5 h-5 text-[#3B5842] shrink-0" />
+              <div>
+                <div className="font-serif font-bold text-sm text-[#1A1715] group-hover:text-[#C85A32] transition-colors">What Is kcal?</div>
+                <div className="text-xs text-[#7A6F66]">Kilocalories vs calories explained</div>
+              </div>
+            </Link>
+            <Link href="/what-is-calorie-deficit" className="editorial-card rounded-2xl p-5 flex items-center gap-3 group">
+              <Scale className="w-5 h-5 text-[#C85A32] shrink-0" />
+              <div>
+                <div className="font-serif font-bold text-sm text-[#1A1715] group-hover:text-[#C85A32] transition-colors">What Is a Calorie Deficit?</div>
+                <div className="text-xs text-[#7A6F66]">How deficits cause weight loss</div>
+              </div>
+            </Link>
+            <Link href="/weight-loss-calculator" className="editorial-card rounded-2xl p-5 flex items-center gap-3 group">
+              <Calculator className="w-5 h-5 text-[#C85A32] shrink-0" />
+              <div>
+                <div className="font-serif font-bold text-sm text-[#1A1715] group-hover:text-[#C85A32] transition-colors">Weight Loss Calculator</div>
+                <div className="text-xs text-[#7A6F66]">Calculate your daily calorie target</div>
+              </div>
+            </Link>
           </div>
         </section>
       </main>

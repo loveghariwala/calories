@@ -68,7 +68,7 @@ export const MealTrackerDrawer: React.FC<MealTrackerDrawerProps> = ({ isOpen, on
   };
 
   const copyMealLog = () => {
-    const text = `CaloriePulse Daily Nourishment Ledger
+    const text = `CaloriePuls Daily Nourishment Ledger
 Energy: ${summary.calories} / ${targets.calories} kcal
 Protein: ${summary.protein}g / ${targets.protein}g
 Carbs: ${summary.carbs}g / ${targets.carbs}g

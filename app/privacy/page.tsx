@@ -6,23 +6,23 @@ import { getCanonicalUrl } from '@/lib/seo';
 export const metadata: Metadata = {
   title: 'Privacy Policy — 100% Private Local Storage',
   description:
-    'CaloriePulse is built on a privacy-first foundation. We require no name, no email, and no user registration. All food logs stay encrypted on your device.',
+    'CaloriePuls is built on a privacy-first foundation. We require no name, no email, and no user registration. All food logs stay encrypted on your device.',
   alternates: {
     canonical: getCanonicalUrl('/privacy'),
   },
   openGraph: {
-    title: 'Privacy Policy — 100% Private Local Storage | CaloriePulse',
+    title: 'Privacy Policy — 100% Private Local Storage | CaloriePuls',
     description:
-      'CaloriePulse is built on a privacy-first foundation. We require no name, no email, and no user registration.',
+      'CaloriePuls is built on a privacy-first foundation. We require no name, no email, and no user registration.',
     url: getCanonicalUrl('/privacy'),
-    siteName: 'CaloriePulse',
+    siteName: 'CaloriePuls',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Privacy Policy — 100% Private Local Storage | CaloriePulse',
+    title: 'Privacy Policy — 100% Private Local Storage | CaloriePuls',
     description:
-      'CaloriePulse is built on a privacy-first foundation. We require no name, no email, and no user registration.',
+      'CaloriePuls is built on a privacy-first foundation. We require no name, no email, and no user registration.',
   },
 };
 
@@ -83,7 +83,7 @@ export default function PrivacyPolicyPage() {
         <section className="space-y-3">
           <h2 className="font-serif text-xl font-bold text-[#181513]">1. Information We Do NOT Collect</h2>
           <p className="text-[#786C62]">
-            CaloriePulse does not maintain user account systems, profile databases, or marketing mailing lists. When using our whole food directory, calculators, and daily meal journal, all nutritional calculations run instantly in your browser. We never collect:
+            CaloriePuls does not maintain user account systems, profile databases, or marketing mailing lists. When using our whole food directory, calculators, and daily meal journal, all nutritional calculations run instantly in your browser. We never collect:
           </p>
           <ul className="list-disc pl-5 space-y-1 text-[#786C62]">
             <li>Personal Identifiable Information (PII) such as your legal name, email, or physical address.</li>
@@ -95,7 +95,7 @@ export default function PrivacyPolicyPage() {
         <section className="space-y-3">
           <h2 className="font-serif text-xl font-bold text-[#181513]">2. How LocalStorage Works</h2>
           <p className="text-[#786C62]">
-            To allow you to log your daily breakfast, lunch, dinner, and snacks seamlessly across sessions, CaloriePulse uses standard browser Web Storage (`localStorage`). This data lives exclusively on your local computer or phone. You can clear this data at any time by clearing your browser cache or tapping "Clear Journal" inside the meal tracker drawer.
+            To allow you to log your daily breakfast, lunch, dinner, and snacks seamlessly across sessions, CaloriePuls uses standard browser Web Storage (`localStorage`). This data lives exclusively on your local computer or phone. You can clear this data at any time by clearing your browser cache or tapping "Clear Journal" inside the meal tracker drawer.
           </p>
         </section>
 

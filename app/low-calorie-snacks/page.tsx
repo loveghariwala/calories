@@ -22,16 +22,16 @@ export const metadata: Metadata = {
     canonical: getCanonicalUrl('/low-calorie-snacks'),
   },
   openGraph: {
-    title: 'Low Calorie Snacks Under 100 Calories | CaloriePulse',
+    title: 'Low Calorie Snacks Under 100 Calories | CaloriePuls',
     description:
       'Browse our low calorie snack chart. Discover filling whole food snacks under 50, 100, and 150 calories with USDA protein and nutrition facts.',
     url: getCanonicalUrl('/low-calorie-snacks'),
-    siteName: 'CaloriePulse',
+    siteName: 'CaloriePuls',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Low Calorie Snacks Under 100 Calories | CaloriePulse',
+    title: 'Low Calorie Snacks Under 100 Calories | CaloriePuls',
     description:
       'Browse our low calorie snack chart. Discover filling whole food snacks under 50, 100, and 150 calories with USDA protein and nutrition facts.',
   },

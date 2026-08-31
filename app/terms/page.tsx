@@ -6,23 +6,23 @@ import { getCanonicalUrl } from '@/lib/seo';
 export const metadata: Metadata = {
   title: 'Terms of Service',
   description:
-    'Terms of service and nutritional reference guidelines for CaloriePulse. Sourced from USDA FoodData Central.',
+    'Terms of service and nutritional reference guidelines for CaloriePuls. Sourced from USDA FoodData Central.',
   alternates: {
     canonical: getCanonicalUrl('/terms'),
   },
   openGraph: {
-    title: 'Terms of Service | CaloriePulse',
+    title: 'Terms of Service | CaloriePuls',
     description:
-      'Terms of service and nutritional reference guidelines for CaloriePulse. Sourced from USDA FoodData Central.',
+      'Terms of service and nutritional reference guidelines for CaloriePuls. Sourced from USDA FoodData Central.',
     url: getCanonicalUrl('/terms'),
-    siteName: 'CaloriePulse',
+    siteName: 'CaloriePuls',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Terms of Service | CaloriePulse',
+    title: 'Terms of Service | CaloriePuls',
     description:
-      'Terms of service and nutritional reference guidelines for CaloriePulse. Sourced from USDA FoodData Central.',
+      'Terms of service and nutritional reference guidelines for CaloriePuls. Sourced from USDA FoodData Central.',
   },
 };
 
@@ -56,7 +56,7 @@ export default function TermsOfServicePage() {
         <section className="space-y-3">
           <h2 className="font-serif text-xl font-bold text-[#181513]">1. Informational &amp; Educational Purpose</h2>
           <p className="text-[#786C62]">
-            CaloriePulse provides whole food nutritional information, laboratory macro breakdowns, and TDEE calorie estimates for educational, personal wellness, and general informational purposes only. Nutritional data is curated from the USDA FoodData Central database.
+            CaloriePuls provides whole food nutritional information, laboratory macro breakdowns, and TDEE calorie estimates for educational, personal wellness, and general informational purposes only. Nutritional data is curated from the USDA FoodData Central database.
           </p>
         </section>
 

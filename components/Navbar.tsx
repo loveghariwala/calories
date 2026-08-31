@@ -55,7 +55,7 @@ export const Navbar: React.FC = () => {
 
   const navLinks = [
     { label: 'Directory', href: '/#categories', icon: Layers },
-    { label: 'Calculators', href: '/calorie-calculator', icon: Flame },
+    { label: 'Weight Loss Calculator', href: '/weight-loss-calculator', icon: Flame },
     { label: 'Food Face-Off', href: '/compare', icon: Scale },
     { label: 'Circadian Timing', href: '/#circadian', icon: Sparkles },
     { label: 'USDA Standards', href: '/#faq', icon: BookOpen },
@@ -89,7 +89,7 @@ export const Navbar: React.FC = () => {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/logo.jpg"
-                  alt="CaloriePulse Logo"
+                  alt="CaloriePuls Logo"
                   className="w-full h-full object-cover rounded-xl"
                 />
               </div>

@@ -27,16 +27,16 @@ export const metadata: Metadata = {
     canonical: getCanonicalUrl('/anti-inflammatory-diet'),
   },
   openGraph: {
-    title: 'Anti-Inflammatory Diet: Food List & Meal Guide | CaloriePulse',
+    title: 'Anti-Inflammatory Diet: Food List & Meal Guide | CaloriePuls',
     description:
       'Evidence-based anti-inflammatory diet guide: food lists, omega-3 sources, antioxidants, and daily meal planning.',
     url: getCanonicalUrl('/anti-inflammatory-diet'),
-    siteName: 'CaloriePulse',
+    siteName: 'CaloriePuls',
     type: 'article',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Anti-Inflammatory Diet: Food List & Meal Guide | CaloriePulse',
+    title: 'Anti-Inflammatory Diet: Food List & Meal Guide | CaloriePuls',
     description:
       'Evidence-based anti-inflammatory diet guide: food lists, omega-3 sources, antioxidants, and daily meal planning.',
   },
@@ -84,11 +84,11 @@ export default function AntiInflammatoryDietPage() {
     description: 'Evidence-based guide to lowering systemic inflammation through whole food nutrition and USDA dietary guidelines.',
     author: {
       '@type': 'Organization',
-      name: 'CaloriePulse Clinical Editorial Team',
+      name: 'CaloriePuls Clinical Editorial Team',
     },
     publisher: {
       '@type': 'Organization',
-      name: 'CaloriePulse',
+      name: 'CaloriePuls',
       url: SITE_URL,
     },
   };

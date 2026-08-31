@@ -61,15 +61,15 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
       canonical,
     },
     openGraph: {
-      title: `${title} | CaloriePulse`,
+      title: `${title} | CaloriePuls`,
       description,
       url: canonical,
-      siteName: 'CaloriePulse',
+      siteName: 'CaloriePuls',
       type: 'website',
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${title} | CaloriePulse`,
+      title: `${title} | CaloriePuls`,
       description,
     },
   };

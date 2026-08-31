@@ -40,7 +40,7 @@ export default async function Home() {
 
   const homeFaqs = [
     {
-      q: 'Where does CaloriePulse source its nutritional data?',
+      q: 'Where does CaloriePuls source its nutritional data?',
       a: 'All data is curated directly from the USDA FoodData Central (Agricultural Research Service), the gold-standard database utilized by clinical dietitians, sports cardiologists, and nutritional researchers across the United States and worldwide.',
     },
     {
@@ -129,7 +129,7 @@ export default async function Home() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/hero-banner.jpg"
-                  alt="CaloriePulse Nutrition Studio Banner"
+                  alt="CaloriePuls Nutrition Studio Banner"
                   className="w-full h-48 sm:h-64 lg:h-72 object-cover group-hover:scale-103 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#181513]/70 via-transparent to-transparent flex items-end p-6 sm:p-8">

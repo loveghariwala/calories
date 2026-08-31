@@ -20,16 +20,16 @@ export const metadata: Metadata = {
     canonical: getCanonicalUrl('/what-is-calorie-deficit'),
   },
   openGraph: {
-    title: 'What is a Calorie Deficit & How to Calculate It | CaloriePulse',
+    title: 'What is a Calorie Deficit & How to Calculate It | CaloriePuls',
     description:
       'Understand calorie deficit basics for weight loss. Learn what a calorie deficit is, how to calculate your exact deficit, and how many calories to eat to lose weight.',
     url: getCanonicalUrl('/what-is-calorie-deficit'),
-    siteName: 'CaloriePulse',
+    siteName: 'CaloriePuls',
     type: 'article',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'What is a Calorie Deficit & How to Calculate It | CaloriePulse',
+    title: 'What is a Calorie Deficit & How to Calculate It | CaloriePuls',
     description:
       'Understand calorie deficit basics for weight loss. Learn what a calorie deficit is, how to calculate your exact deficit, and how many calories to eat to lose weight.',
   },
@@ -150,11 +150,11 @@ export default function WhatIsCalorieDeficitPage() {
 
           <div className="pt-2">
             <Link
-              href="/calorie-calculator"
+              href="/weight-loss-calculator"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#C4552D] hover:bg-[#A03E1B] text-white font-sans font-bold text-sm shadow-sm transition-all"
             >
               <Calculator className="w-4 h-4" />
-              <span>Open Interactive Calorie &amp; Deficit Calculator &rarr;</span>
+              <span>Open Weight Loss Calculator &rarr;</span>
             </Link>
           </div>
         </section>
@@ -177,6 +177,33 @@ export default function WhatIsCalorieDeficitPage() {
                 <p className="text-xs sm:text-sm text-[#786C62] leading-relaxed font-sans">{faq.a}</p>
               </div>
             ))}
+          </div>
+        </section>
+        {/* Related Pages */}
+        <section className="space-y-4">
+          <h2 className="font-serif text-xl font-bold text-[#181513]">Related Guides</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <Link href="/weight-loss-calculator" className="editorial-card rounded-2xl p-5 flex items-center gap-3 group">
+              <Flame className="w-5 h-5 text-[#C4552D] shrink-0" />
+              <div>
+                <div className="font-serif font-bold text-sm text-[#181513] group-hover:text-[#C4552D] transition-colors">Weight Loss Calculator</div>
+                <div className="text-xs text-[#786C62]">Calculate your daily calorie target</div>
+              </div>
+            </Link>
+            <Link href="/what-is-a-calorie" className="editorial-card rounded-2xl p-5 flex items-center gap-3 group">
+              <Dumbbell className="w-5 h-5 text-[#C9822B] shrink-0" />
+              <div>
+                <div className="font-serif font-bold text-sm text-[#181513] group-hover:text-[#C4552D] transition-colors">What Is a Calorie?</div>
+                <div className="text-xs text-[#786C62]">Calorie definition & kcal meaning</div>
+              </div>
+            </Link>
+            <Link href="/what-is-kcal" className="editorial-card rounded-2xl p-5 flex items-center gap-3 group">
+              <Scale className="w-5 h-5 text-[#3B5842] shrink-0" />
+              <div>
+                <div className="font-serif font-bold text-sm text-[#181513] group-hover:text-[#C4552D] transition-colors">What Is kcal?</div>
+                <div className="text-xs text-[#786C62]">Kilocalories vs calories explained</div>
+              </div>
+            </Link>
           </div>
         </section>
       </main>

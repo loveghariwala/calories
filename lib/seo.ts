@@ -2,8 +2,8 @@ import { FoodItem, CategoryMeta } from '@/types/food';
 
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || 'https://www.caloriepuls.com';
-export const SITE_NAME = 'CaloriePulse';
-export const SITE_TAGLINE = 'Instant Food Calorie Lookup, USDA Nutrition Facts & Daily Macro Tracker';
+export const SITE_NAME = 'CaloriePuls';
+export const SITE_TAGLINE = 'Free Weight Loss Calculator, Food Calorie Chart & Daily Nutrition Tracker';
 
 /**
  * Generate absolute canonical URL
@@ -242,7 +242,7 @@ export function generateFoodArticleJsonLd(food: FoodItem) {
     author: {
       '@type': 'Organization',
       '@id': `${SITE_URL}/#organization`,
-      name: 'CaloriePulse Editorial Team',
+      name: 'CaloriePuls Editorial Team',
     },
     publisher: {
       '@type': 'Organization',
@@ -309,10 +309,10 @@ export function generateWebSiteJsonLd() {
     url: SITE_URL,
     name: SITE_NAME,
     alternateName: [
+      'CaloriePuls',
+      'Calorie Puls',
       'CaloriePulse',
-      'Calorie Pulse',
-      'Food Energy & Calorie Guide',
-      'USDA Food Nutrition Facts & Calorie Calculator',
+      'Weight Loss Calculator & Food Calorie Guide',
     ],
     description: SITE_TAGLINE,
     publisher: {
@@ -375,8 +375,8 @@ export function generateOrganizationJsonLd() {
     description: SITE_TAGLINE,
     email: 'editorial@caloriepuls.com',
     sameAs: [
-      'https://twitter.com/CaloriePulse',
-      'https://github.com/CaloriePulse',
+      'https://twitter.com/CaloriePuls',
+      'https://github.com/CaloriePuls',
     ],
     publishingPrinciples: `${SITE_URL}/about`,
   };
@@ -386,12 +386,12 @@ export function generateOrganizationJsonLd() {
  * Generate WebApplication Schema for Calorie Calculator Tools
  */
 export function generateSoftwareAppJsonLd() {
-  const url = getCanonicalUrl('/calorie-calculator');
+  const url = getCanonicalUrl('/weight-loss-calculator');
   return {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
     '@id': `${url}#app`,
-    name: 'CaloriePulse Weight Loss Calorie Calculator & Macro Suite',
+    name: 'CaloriePuls Weight Loss Calculator & Macro Suite',
     url: url,
     applicationCategory: 'HealthApplication',
     operatingSystem: 'All',
@@ -402,7 +402,7 @@ export function generateSoftwareAppJsonLd() {
       priceCurrency: 'USD',
     },
     description:
-      'Free clinical weight loss calorie calculator, Mifflin-St Jeor TDEE estimator, US Navy body fat suite, and zig-zag deficit planner.',
+      'Free weight loss calculator with Mifflin-St Jeor TDEE estimator, calorie deficit planner, and macro calculator.',
   };
 }
 

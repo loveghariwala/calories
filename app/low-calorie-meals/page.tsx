@@ -21,16 +21,16 @@ export const metadata: Metadata = {
     canonical: getCanonicalUrl('/low-calorie-meals'),
   },
   openGraph: {
-    title: 'Low Calorie Meals & High Protein Recipes | CaloriePulse',
+    title: 'Low Calorie Meals & High Protein Recipes | CaloriePuls',
     description:
       'Browse low calorie meals and recipe ideas under 300, 400, and 500 calories. High protein, nutrient-dense meals with USDA nutrition facts labels.',
     url: getCanonicalUrl('/low-calorie-meals'),
-    siteName: 'CaloriePulse',
+    siteName: 'CaloriePuls',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Low Calorie Meals & High Protein Recipes | CaloriePulse',
+    title: 'Low Calorie Meals & High Protein Recipes | CaloriePuls',
     description:
       'Browse low calorie meals and recipe ideas under 300, 400, and 500 calories. High protein, nutrient-dense meals with USDA nutrition facts labels.',
   },

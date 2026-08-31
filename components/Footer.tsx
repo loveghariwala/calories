@@ -14,7 +14,7 @@ export const Footer: React.FC = () => {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/logo.jpg"
-                  alt="CaloriePulse Logo"
+                  alt="CaloriePuls Logo"
                   className="w-full h-full object-cover rounded-lg"
                 />
               </div>
@@ -37,13 +37,13 @@ export const Footer: React.FC = () => {
             </h4>
             <ul className="space-y-2 text-xs">
               <li>
-                <Link href="/anti-inflammatory-diet" className="hover:text-[#C4552D] font-medium transition-colors">
-                  🛡️ Anti-Inflammatory Diet
+                <Link href="/weight-loss-calculator" className="hover:text-[#C4552D] font-medium transition-colors">
+                  🔥 Weight Loss Calculator
                 </Link>
               </li>
               <li>
-                <Link href="/calorie-calculator" className="hover:text-[#C4552D] font-medium transition-colors">
-                  🔥 Calorie Calculator
+                <Link href="/anti-inflammatory-diet" className="hover:text-[#C4552D] font-medium transition-colors">
+                  🛡️ Anti-Inflammatory Diet
                 </Link>
               </li>
               <li>
@@ -62,13 +62,18 @@ export const Footer: React.FC = () => {
                 </Link>
               </li>
               <li>
+                <Link href="/what-is-kcal" className="hover:text-[#C4552D] font-medium transition-colors">
+                  📖 What Is kcal?
+                </Link>
+              </li>
+              <li>
                 <Link href="/what-is-calorie-deficit" className="hover:text-[#C4552D] font-medium transition-colors">
-                  📖 What is Calorie Deficit?
+                  📊 What is Calorie Deficit?
                 </Link>
               </li>
               <li>
                 <Link href="/compare" className="hover:text-[#C4552D] font-medium transition-colors">
-                  ⚖️ Food Face-Off Arena
+                  ⚖️ Food Comparison
                 </Link>
               </li>
             </ul>
@@ -117,7 +122,7 @@ export const Footer: React.FC = () => {
         {/* Bottom Bar */}
         <div className="mt-12 pt-8 border-t border-[#EAE3D9] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#786C62]">
           <div className="flex flex-wrap items-center gap-4">
-            <span>&copy; {new Date().getFullYear()} CaloriePulse.</span>
+            <span>&copy; {new Date().getFullYear()} CaloriePuls.</span>
             <Link href="/about" className="hover:text-[#C4552D] transition-colors">
               About Us
             </Link>
