@@ -9,9 +9,7 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: [
         '/api/',
-        '/compare?*',
         '/*?search=*',
-        '/*?*food1=*',
       ],
     },
     sitemap: `${SITE_URL}/sitemap.xml`,

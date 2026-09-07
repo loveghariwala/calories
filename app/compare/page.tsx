@@ -8,32 +8,39 @@ import { generateBreadcrumbJsonLd, getCanonicalUrl } from '@/lib/seo';
 import { Scale, ChevronRight, Swords, Sparkles } from 'lucide-react';
 import Link from 'next/link';
 
-export const metadata: Metadata = {
-  title: 'Compare Food Calories & Nutrition Side-by-Side',
-  description:
-    'Compare any two whole foods head-to-head. Analyze calories, protein density, carbs, healthy fats, fiber, and micronutrients side-by-side.',
-  alternates: {
-    canonical: getCanonicalUrl('/compare'),
-  },
-  openGraph: {
-    title: 'Compare Food Calories & Nutrition Side-by-Side | CaloriePuls',
-    description: 'Compare any two whole foods head-to-head. Powered by USDA FoodData Central.',
-    url: getCanonicalUrl('/compare'),
-    siteName: 'CaloriePuls',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Compare Food Calories & Nutrition Side-by-Side | CaloriePuls',
-    description: 'Compare any two whole foods head-to-head. Powered by USDA FoodData Central.',
-  },
-};
-
 interface ComparePageProps {
   searchParams: Promise<{
     food1?: string;
     food2?: string;
   }>;
+}
+
+export async function generateMetadata({ searchParams }: ComparePageProps): Promise<Metadata> {
+  const { food1, food2 } = await searchParams;
+  const hasQueryParams = !!(food1 || food2);
+
+  return {
+    title: 'Compare Food Calories & Nutrition Side-by-Side',
+    description:
+      'Compare any two whole foods head-to-head. Analyze calories, protein density, carbs, healthy fats, fiber, and micronutrients side-by-side.',
+    alternates: {
+      canonical: getCanonicalUrl('/compare'),
+    },
+    // Prevent Google from indexing query-param variants — canonical handles deduplication
+    ...(hasQueryParams ? { robots: { index: false, follow: true } } : {}),
+    openGraph: {
+      title: 'Compare Food Calories & Nutrition Side-by-Side | CaloriePuls',
+      description: 'Compare any two whole foods head-to-head. Powered by USDA FoodData Central.',
+      url: getCanonicalUrl('/compare'),
+      siteName: 'CaloriePuls',
+      type: 'website',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: 'Compare Food Calories & Nutrition Side-by-Side | CaloriePuls',
+      description: 'Compare any two whole foods head-to-head. Powered by USDA FoodData Central.',
+    },
+  };
 }
 
 export default async function ComparePage({ searchParams }: ComparePageProps) {

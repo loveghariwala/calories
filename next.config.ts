@@ -8,6 +8,18 @@ const nextConfig: NextConfig = {
         destination: '/weight-loss-calculator',
         permanent: true,
       },
+      // Ensure non-www → www canonical redirect (belt-and-suspenders with Vercel)
+      {
+        source: '/:path*',
+        has: [
+          {
+            type: 'host',
+            value: 'caloriepuls.com',
+          },
+        ],
+        destination: 'https://www.caloriepuls.com/:path*',
+        permanent: true,
+      },
     ];
   },
 };
